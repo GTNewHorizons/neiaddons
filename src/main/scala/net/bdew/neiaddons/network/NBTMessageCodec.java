@@ -12,6 +12,7 @@ import java.util.List;
 
 import net.bdew.neiaddons.NEIAddons;
 import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.nbt.NBTSizeTracker;
 import net.minecraft.nbt.NBTTagCompound;
 
 import cpw.mods.fml.common.network.NetworkRegistry;
@@ -40,7 +41,7 @@ public class NBTMessageCodec extends MessageToMessageCodec<FMLProxyPacket, NBTTa
     protected void decode(ChannelHandlerContext ctx, FMLProxyPacket msg, List<Object> out) throws Exception {
         DataInputStream stream = new DataInputStream(new ByteBufInputStream(msg.payload()));
         try {
-            out.add(CompressedStreamTools.read(stream));
+            out.add(CompressedStreamTools.func_152456_a(stream, new NBTSizeTracker(2097152L)));
         } catch (Throwable e) {
             NEIAddons.logSevereExc(e, "Error decoding packet");
         } finally {

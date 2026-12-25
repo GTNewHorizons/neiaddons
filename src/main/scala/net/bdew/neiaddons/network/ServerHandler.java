@@ -15,6 +15,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetHandlerPlayServer;
+import net.minecraftforge.common.util.Constants;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -46,6 +47,7 @@ public class ServerHandler extends SimpleChannelInboundHandler<NBTTagCompound> {
 
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, NBTTagCompound msg) throws Exception {
+        if (!msg.hasKey("cmd", Constants.NBT.TAG_STRING)) return;
         String cmd = msg.getString("cmd");
         NBTTagCompound data = msg.getCompoundTag("data");
         NetHandlerPlayServer nh = (NetHandlerPlayServer) (ctx.channel().attr(NetworkRegistry.NET_HANDLER).get());
