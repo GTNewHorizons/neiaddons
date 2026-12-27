@@ -6,9 +6,10 @@
 
 package net.bdew.neiaddons.forestry;
 
+import static com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil.formatNumber;
+
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -24,6 +25,8 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 
+import com.gtnewhorizon.gtnhlib.util.numberformatting.options.FormatOptions;
+
 import codechicken.lib.gui.GuiDraw;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.guihook.GuiContainerManager;
@@ -38,7 +41,7 @@ import forestry.api.genetics.ISpeciesRoot;
 public abstract class BaseBreedingRecipeHandler extends TemplateRecipeHandler {
 
     public static final int REQUIREMENT_ROW_OFFSET = 20;
-    private static final DecimalFormat MUTATION_CHANCE = new DecimalFormat("0.######");
+    private static final FormatOptions MUTATION_CHANCE_FORMAT = new FormatOptions().setDecimalPlaces(6);
 
     private final ISpeciesRoot speciesRoot;
 
@@ -223,7 +226,7 @@ public abstract class BaseBreedingRecipeHandler extends TemplateRecipeHandler {
     }
 
     private String getChanceText(CachedBreedingRecipe recipe) {
-        return MUTATION_CHANCE.format(getDisplayedChance(recipe.chance)) + "%";
+        return formatNumber(getDisplayedChance(recipe.chance), MUTATION_CHANCE_FORMAT) + "%";
     }
 
     @Override
